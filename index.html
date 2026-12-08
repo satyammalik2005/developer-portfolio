@@ -1,0 +1,218 @@
+<!-- Section: Web Development Lab | Project: Personal Portfolio | Page: Home -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Satyam Malik, a BCA AI and Data Science student and aspiring developer.">
+  <meta name="theme-color" content="#101827">
+  <title>Satyam Malik | Student Developer Portfolio</title>
+  <style>
+    :root {
+      --background: #0b1220;
+      --surface: #121e30;
+      --surface-light: #192940;
+      --text: #edf4ff;
+      --muted: #a9bad0;
+      --accent: #7dd3fc;
+      --border: #2a3b53;
+      --max-width: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 85% 5%, #183653 0, transparent 32%), var(--background);
+      color: var(--text);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: 4px; }
+    a:hover { color: #c4efff; }
+    .skip-link {
+      position: absolute; left: 1rem; top: -5rem; z-index: 10;
+      padding: .7rem 1rem; background: var(--accent); color: #07111e; border-radius: 8px;
+    }
+    .skip-link:focus { top: 1rem; }
+    .site-header {
+      position: sticky; top: 0; z-index: 5;
+      background: rgb(11 18 32 / 92%); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap, main, .footer-wrap { width: min(var(--max-width), 90%); margin-inline: auto; }
+    .nav-wrap { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .brand { color: var(--text); text-decoration: none; font-weight: 800; letter-spacing: .02em; }
+    nav ul { display: flex; flex-wrap: wrap; gap: 1.3rem; list-style: none; margin: 0; padding: 0; }
+    nav a { text-decoration: none; font-weight: 600; font-size: .95rem; }
+    main { padding-block: 3rem 5rem; }
+    section { padding-block: 3.2rem; border-bottom: 1px solid var(--border); }
+    .hero { min-height: 420px; display: grid; align-content: center; }
+    .eyebrow { color: var(--accent); font-size: .82rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { max-width: 850px; margin: .5rem 0 1rem; font-size: clamp(2.8rem, 8vw, 5.7rem); line-height: 1.04; letter-spacing: -.055em; }
+    h2 { margin: 0 0 1.3rem; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.03em; }
+    h3 { margin: 0 0 .5rem; }
+    p { color: var(--muted); max-width: 72ch; }
+    .hero-copy { font-size: 1.15rem; max-width: 650px; }
+    .button {
+      display: inline-block; margin-top: 1rem; padding: .8rem 1.15rem;
+      border-radius: 9px; background: var(--accent); color: #07111e;
+      font-weight: 800; text-decoration: none;
+    }
+    .button:hover { background: #b9edff; color: #07111e; }
+    .about-grid { display: grid; grid-template-columns: 190px 1fr; gap: 2rem; align-items: start; }
+    .profile-image { width: 180px; aspect-ratio: 1; object-fit: cover; border-radius: 24px; border: 1px solid var(--border); background: var(--surface); }
+    .project-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; padding: 0; list-style: none; }
+    .project-card { height: 100%; padding: 1.35rem; border: 1px solid var(--border); border-radius: 15px; background: var(--surface); }
+    .project-card p { margin-bottom: 0; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th, td { padding: .9rem 1rem; border-bottom: 1px solid var(--border); }
+    th { background: var(--surface-light); color: var(--text); }
+    td { color: var(--muted); }
+    tbody tr:last-child td { border-bottom: 0; }
+    .contact-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 2rem; }
+    form { display: grid; gap: 1rem; }
+    label { display: block; margin-bottom: .35rem; font-weight: 650; }
+    input, textarea {
+      width: 100%; padding: .85rem 1rem; border: 1px solid var(--border);
+      border-radius: 9px; background: var(--surface); color: var(--text); font: inherit;
+    }
+    input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+    textarea { min-height: 145px; resize: vertical; }
+    button { justify-self: start; border: 0; cursor: pointer; font: inherit; }
+    .form-note { font-size: .88rem; }
+    footer { border-top: 1px solid var(--border); padding-block: 1.5rem; }
+    .footer-wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1.5rem; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 650px) {
+      .nav-wrap { align-items: flex-start; flex-direction: column; padding-block: .8rem; }
+      nav ul { gap: .9rem; }
+      .about-grid, .contact-layout { grid-template-columns: 1fr; }
+      .profile-image { width: 145px; }
+      main { padding-top: 1rem; }
+      .hero { min-height: 360px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="brand" href="#home" aria-label="Satyam Malik home">SM.</a>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <p class="eyebrow">BCA · Artificial Intelligence &amp; Data Science</p>
+      <h1 id="hero-title">Hello, I'm Satyam Malik.</h1>
+      <p class="hero-copy">I’m a student developer learning to turn ideas into useful digital experiences. I enjoy building with web technologies, exploring Python, and understanding how software works from the ground up.</p>
+      <p><a class="button" href="#projects">Explore my work</a></p>
+    </section>
+
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About Me</h2>
+      <div class="about-grid">
+        <img class="profile-image" src="images/profile.svg" alt="Illustrated profile avatar representing Satyam Malik" width="180" height="180">
+        <div>
+          <p>I’m pursuing a Bachelor of Computer Applications in Artificial Intelligence and Data Science at K.R. Mangalam University. I’m building a strong foundation in programming, web development, data handling, and problem-solving through coursework and hands-on projects.</p>
+          <p>My current focus is on writing clean, accessible HTML, styling responsive pages, and using JavaScript and Python to create practical solutions.</p>
+          <p><a href="mailto:2601060204@krmu.edu.in">2601060204@krmu.edu.in</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Selected Projects</h2>
+      <ul class="project-list">
+        <li>
+          <article class="project-card">
+            <h3>Developer Ecosystem Portfolio</h3>
+            <p>A collection of practical work covering Linux commands, shell scripts, API exploration, and developer documentation.</p>
+            <a href="https://github.com/satyammalik2005/DeveloperPortfolio" target="_blank" rel="noopener noreferrer">View project on GitHub</a>
+          </article>
+        </li>
+        <li>
+          <article class="project-card">
+            <h3>JavaScript Console Quiz</h3>
+            <p>A browser-console quiz using arrays, loops, prompts, alerts, and string methods to check answers.</p>
+            <span aria-label="Coursework project">Coursework</span>
+          </article>
+        </li>
+        <li>
+          <article class="project-card">
+            <h3>Python Data Exploration</h3>
+            <p>Practice notebooks exploring Python fundamentals and introductory data work with NumPy and Pandas.</p>
+            <span aria-label="Learning project">Learning project</span>
+          </article>
+        </li>
+      </ul>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title">Technical Skills</h2>
+      <div class="table-wrap">
+        <table>
+          <caption class="visually-hidden">Technical skills and current learning levels</caption>
+          <thead>
+            <tr><th scope="col">Technology</th><th scope="col">Area</th><th scope="col">Learning level</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>HTML5</td><td>Semantic web structure</td><td>Beginner</td></tr>
+            <tr><td>CSS3</td><td>Responsive styling</td><td>Beginner</td></tr>
+            <tr><td>JavaScript</td><td>Programming fundamentals</td><td>Beginner</td></tr>
+            <tr><td>Python</td><td>Programming and scripting</td><td>Beginner</td></tr>
+            <tr><td>Git &amp; GitHub</td><td>Version control</td><td>Learning</td></tr>
+            <tr><td>NumPy &amp; Pandas</td><td>Data handling</td><td>Learning</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in Touch</h2>
+      <div class="contact-layout">
+        <div>
+          <p>Have a project idea, a question, or an opportunity to collaborate? Send me a message and I’ll be happy to connect.</p>
+          <p>Email: <a href="mailto:2601060204@krmu.edu.in">2601060204@krmu.edu.in</a></p>
+          <p>GitHub: <a href="https://github.com/satyammalik2005" target="_blank" rel="noopener noreferrer">github.com/satyammalik2005</a></p>
+        </div>
+        <form action="mailto:2601060204@krmu.edu.in" method="post" enctype="text/plain">
+          <div>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Enter your name" autocomplete="name" required>
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button class="button" type="submit">Send message</button>
+          <p class="form-note">This HTML-only form opens your default email application to send the message.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-wrap">
+      <span>© 2026 Satyam Malik. Built with semantic HTML.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
