@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-labelledby="title desc">
+  <title id="title">Profile avatar</title>
+  <desc id="desc">A simple illustrated person with dark hair on a blue background.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#164e63"/><stop offset="1" stop-color="#172554"/></linearGradient></defs>
+  <rect width="240" height="240" rx="32" fill="url(#bg)"/>
+  <circle cx="120" cy="91" r="49" fill="#d9a47f"/>
+  <path d="M71 91c-3-42 17-64 52-64 33 0 53 23 48 65-9-13-17-20-29-24-19 12-43 15-71 13z" fill="#172033"/>
+  <path d="M48 240c4-55 31-83 72-83s68 28 72 83" fill="#7dd3fc"/>
+  <path d="M89 116c8 8 17 12 31 12s23-4 31-12" fill="none" stroke="#8a4f43" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="101" cy="94" r="4" fill="#172033"/><circle cx="139" cy="94" r="4" fill="#172033"/>
+</svg>
