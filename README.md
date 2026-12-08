@@ -1,33 +1,31 @@
-# Satyam Malik — Developer Portfolio
+# Personal Portfolio — Satyam Malik
 
-> B.Tech CSE Student | K.R. Mangalam University, Gurugram | Batch 2024–28
+A responsive one-page student portfolio created for the semantic HTML portfolio assignment.
 
----
+## Preview
+Repository: https://github.com/satyammalik2005/developer-portfolio
 
-## Repository Index
+GitHub Pages can be enabled in **Settings → Pages** by selecting the `main` branch and `/ (root)` folder. Once enabled, the site will be available at:
+https://satyammalik2005.github.io/developer-portfolio/
 
-| Repository | Description | Tech Stack | Status |
-|---|---|---|---|
-| [CSE103](https://github.com/satyammalik2005/CSE103) | CSE103 coursework and lab work | Git, Python, Bash, Markdown | Active |
-| [cse103-lab-LAB3](https://github.com/satyammalik2005/cse103-lab-LAB3) | CSE103 lab — Git, APIs, shell scripting, and project documentation | Git, Python, Bash, Markdown | Active |
-| [developer-portfolio](https://github.com/satyammalik2005/developer-portfolio) | This portfolio index | Markdown | Active |
+## Features
+- Semantic `header`, `nav`, `main`, `section`, `article`, and `footer` elements
+- Skip-to-main-content link and descriptive image alternative text
+- Internal navigation to About, Projects, Skills, and Contact
+- Project list and accessible technical-skills table
+- Contact form with labels, placeholders, email input type, and native required-field validation
+- Responsive styling and reduced-motion support
 
----
+## Project structure
+```
+developer-portfolio/
+├── index.html
+├── images/
+│   └── profile.svg
+└── README.md
+```
 
-## Current Skills
+## Contact
+2601060204@krmu.edu.in
 
-*Self-assessed learning progress; these are not proficiency test scores.*
-
-- Python: 50% — `█████░░░░░`
-- Linux / Bash: 40% — `████░░░░░░`
-- Git / GitHub: 50% — `█████░░░░░`
-
----
-
-## Learning Roadmap
-
-See [LEARNING_ROADMAP.md](./LEARNING_ROADMAP.md) for a draft six-semester learning plan.
-
-## Progress Tracker
-
-See [PROGRESS.md](./PROGRESS.md) for the current coding-platform progress tracker.
+**Form note:** This static HTML assignment uses a `mailto:` form action. It opens the visitor's default email application; it does not store submissions on a server.
